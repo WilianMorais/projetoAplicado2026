@@ -1,0 +1,153 @@
+<div class="telaCompleta">
+  <header class="superior">
+    <div class="superiorEsquerda">
+      <div class="quadradoRobo">
+        <img class="robozinho" src="assets/robo1.png" alt="Robô" />
+      </div>
+    </div>
+
+    <div class="superiorDireita">
+      <div class="dadosDia">
+        <div class="blocoTopo">
+          <h1>SEUS ATENDIMENTOS</h1>
+        </div>
+
+        <div class="divisorTopo"></div>
+
+        <div class="blocoTopo">
+          <h1>MÉDIA DE TEMPO PARA ATENDIMENTO</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="telaInformacoes">
+    <aside class="mensagens">
+
+      <div class="mensagensContainer">
+        <div class="mensagensVazias" *ngIf="!temAtendimento">
+          Não existe nenhum atendimento registrado até o momento
+        </div>
+
+        <div class="mensagemLinha" *ngIf="temAtendimento && atendimento">
+          <div class="statusRobo">
+            <img
+              [src]="imagemStatusAtual"
+              alt="Status do atendimento"
+              class="imagemStatusRobo"
+            />
+          </div>
+
+          <div class="mensagensMevo">
+            <div class="headerMensagem" (click)="abrirMensagem()">
+              <span>
+                PLACA: {{ atendimento.placa }} - {{ atendimento.empresa }}
+              </span>
+
+              <button type="button" class="botaoExpandir">
+                {{ mensagemExpandida ? '▲' : '▼' }}
+              </button>
+            </div>
+
+            <div class="dadosMensagem" *ngIf="mensagemExpandida">
+              <p>
+                Olá {{ atendimento.clienteNome }}, deu entrada no concessionário o
+                veículo modelo {{ atendimento.modelo }}, placa {{ atendimento.placa }},
+                da empresa {{ atendimento.empresa }}.
+              </p>
+
+              <p><b>Seguem dados do recebimento:</b></p>
+              <p>Horário de entrada: {{ atendimento.horarioEntrada }}</p>
+              <p>
+                Status:
+                <span class="statusPendente">{{ atendimento.statusTexto }}</span>
+              </p>
+              <p>
+                Tempo sem retorno:
+                <span class="urgente">{{ atendimento.tempoSemRetorno }}</span>
+              </p>
+
+              <p><b>Reclamação do cliente:</b></p>
+              <p class="problema">{{ atendimento.reclamacaoCliente }}</p>
+
+              <p><b>Modelo pronto para OS:</b></p>
+              <p class="ok" *ngFor="let item of atendimento.modeloProntoOs">
+                {{ item }}
+              </p>
+
+              <p><b>KM atual:</b> {{ atendimento.kmAtual }}</p>
+
+              <div
+                class="acoesMensagem"
+                *ngIf="!mostrarCampoCancelamento && statusMensagem === 'pendente'"
+              >
+                <button type="button" class="botaoAcao" (click)="osAberta($event)">
+                  OS ABERTA
+                </button>
+
+                <button
+                  type="button"
+                  class="botaoAcao"
+                  (click)="solicitarPresencaCliente($event)"
+                >
+                  SOLICITAR PRESENÇA DO CLIENTE
+                </button>
+
+                <button
+                  type="button"
+                  class="botaoCancelar"
+                  (click)="abrirCancelamento($event)"
+                >
+                  CANCELAR RECEBIMENTO
+                </button>
+              </div>
+
+              <div class="alertaPresenca" *ngIf="statusMensagem === 'cliente-solicitado'">
+                Presença do cliente solicitada.
+              </div>
+
+              <div class="cancelamentoBox" *ngIf="mostrarCampoCancelamento">
+                <label for="motivoCancelamento" class="labelCancelamento">
+                  Motivo do cancelamento
+                </label>
+
+                <textarea
+                  id="motivoCancelamento"
+                  class="campoCancelamento"
+                  [(ngModel)]="motivoCancelamento"
+                  (click)="$event.stopPropagation()"
+                  placeholder="Digite o motivo do cancelamento"
+                ></textarea>
+
+                <div class="acoesCancelamento">
+                  <button type="button" class="botaoSalvar" (click)="salvarCancelamento($event)">
+                    SALVAR
+                  </button>
+
+                  <button type="button" class="botaoVoltar" (click)="voltarCancelamento($event)">
+                    VOLTAR
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dadosPassagens">
+      <h3>ÚLTIMAS ENTRADAS DE VEÍCULOS</h3>
+      <div class="ultimasEntradas"></div>
+
+      <div class="titulo">
+        <h3>STATUS DAS SOLICITAÇÕES</h3>
+        <h3>NÚMERO DE PASSAGENS DIÁRIAS</h3>
+      </div>
+
+      <div class="dadosGerais">
+        <div class="statusSolicitacoes"></div>
+        <div class="numeroPassagens"></div>
+      </div>
+    </main>
+  </section>
+</div>

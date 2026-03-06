@@ -1,0 +1,479 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #D9D9D9;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.telaCompleta {
+  width: 100%;
+  height: 100vh;
+  background-color: #D9D9D9;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPO */
+
+.superior {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.superiorEsquerda {
+  flex-shrink: 0;
+}
+
+.quadradoRobo {
+  width: 120px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robozinho {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.superiorDireita {
+  flex: 1;
+}
+
+.dadosDia {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.blocoTopo h1 {
+  font-size: 20px;
+  color: black;
+  text-align: center;
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+}
+
+.divisorTopo {
+  width: 2px;
+  height: 42px;
+  background-color: black;
+  flex-shrink: 0;
+}
+
+/* ÁREA PRINCIPAL */
+
+.telaInformacoes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+/* COLUNA ESQUERDA */
+
+.mensagens {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  font-family: Arial, sans-serif;
+}
+
+.mensagens::-webkit-scrollbar {
+  display: none;
+}
+
+.mensagensContainer {
+  height: calc(100% - 50px);
+  display: flex;
+  flex-direction: column;
+}
+
+.mensagensVazias {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  color: black;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* LINHA DO ROBÔ + CARD */
+
+.mensagemLinha {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.statusRobo {
+  width: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.imagemStatusRobo {
+  width: 70%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* CARD MENSAGEM */
+
+.mensagensMevo {
+  width: 100%;
+  flex: 1;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(140, 140, 140, 0.8);
+  padding: 12px;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 44px;
+}
+
+/* HEADER DA MENSAGEM */
+
+.headerMensagem {
+  display: flex;
+  font-family: Arial, sans-serif;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8px;
+  font-weight: bold;
+  gap: 8px;
+}
+
+.botaoExpandir {
+  border: none;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+  margin-left: 10px;
+  flex-shrink: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* CONTEÚDO DA MENSAGEM */
+
+.dadosMensagem {
+  margin-top: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* CORES DE STATUS */
+
+.statusPendente {
+  color: #f39c12;
+}
+
+.urgente {
+  color: red;
+  font-weight: bold;
+}
+
+.problema {
+  color: red;
+}
+
+.ok {
+  color: green;
+}
+
+/* AÇÕES DA MENSAGEM */
+
+.acoesMensagem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.botaoAcao,
+.botaoCancelar,
+.botaoSalvar,
+.botaoVoltar {
+  border: none;
+  border-radius: 12px;
+  background: #f3f3f3;
+  box-shadow: 0 4px 10px rgba(140, 140, 140, 0.45);
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: bold;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.botaoCancelar {
+  color: #e53935;
+  grid-column: 1 / span 2;
+  width: 100%;
+}
+
+.alertaPresenca {
+  margin-top: 12px;
+  font-size: 10px;
+  color: #f39c12;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+.cancelamentoBox {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelCancelamento {
+  font-size: 10px;
+  font-weight: bold;
+  color: #444;
+  font-family: Arial, sans-serif;
+}
+
+.campoCancelamento {
+  width: 100%;
+  min-height: 80px;
+  resize: none;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 10px;
+  font-family: Arial, sans-serif;
+  outline: none;
+}
+
+.acoesCancelamento {
+  display: flex;
+  gap: 8px;
+}
+
+.botaoSalvar {
+  color: #0d6b2f;
+}
+
+.botaoVoltar {
+  color: #555;
+}
+
+/* COLUNA DIREITA */
+
+.dadosPassagens {
+  width: 100%;
+  background-color: white;
+  border: 2px solid #8C8C8C;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+h3 {
+  font-size: 14px;
+  color: black;
+  margin-bottom: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* CARD SUPERIOR */
+
+.ultimasEntradas {
+  width: 100%;
+  background-color: white;
+  border: 2px solid #8C8C8C;
+  margin-bottom: 18px;
+  flex: 1;
+  min-height: 170px;
+}
+
+/* TÍTULOS DOS GRÁFICOS */
+
+.titulo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.titulo h3 {
+  margin-bottom: 0;
+}
+
+/* GRÁFICOS */
+
+.dadosGerais {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  flex: 1;
+}
+
+.statusSolicitacoes,
+.numeroPassagens {
+  width: 100%;
+  background-color: white;
+  border: 2px solid #8C8C8C;
+  min-height: 170px;
+}
+
+h4 {
+  font-size: 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+  .telaInformacoes {
+    grid-template-columns: 1fr;
+  }
+
+  .mensagensMevo {
+    min-height: 180px;
+  }
+
+  .mensagensContainer {
+    height: auto;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .superior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .superiorDireita {
+    width: 100%;
+  }
+
+  .dadosDia {
+    justify-content: flex-start;
+  }
+
+  .divisorTopo {
+    display: none;
+  }
+
+  .titulo,
+  .dadosGerais {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .statusSolicitacoes,
+  .numeroPassagens {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .telaCompleta {
+    padding: 12px;
+  }
+
+  .quadradoRobo {
+    width: 90px;
+    height: 70px;
+  }
+
+  .blocoTopo h1 {
+    font-size: 16px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  h2 {
+    font-size: 13px;
+  }
+
+  h3 {
+    font-size: 13px;
+  }
+
+  .mensagemLinha {
+    gap: 8px;
+  }
+
+  .statusRobo {
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .mensagensMevo {
+    min-height: 120px;
+  }
+
+  .ultimasEntradas {
+    min-height: 220px;
+  }
+
+  .statusSolicitacoes,
+  .numeroPassagens {
+    min-height: 200px;
+  }
+
+  .dadosPassagens {
+    padding: 12px;
+  }
+
+  .dadosDia {
+    gap: 10px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acoesCancelamento {
+    flex-direction: column;
+  }
+
+  .botaoSalvar,
+  .botaoVoltar {
+    width: 100%;
+  }
+}
